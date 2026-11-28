@@ -28,10 +28,25 @@
       }
 
       body {
+        position: relative;
+        isolation: isolate;
         margin: 0;
         color: #e2e8f0;
         background: linear-gradient(135deg, #08101e, #10223d);
         font-family: Roboto, sans-serif;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: radial-gradient(
+          rgba(52, 211, 153, 0.24) 1.5px,
+          transparent 2px
+        );
+        background-size: 26px 26px;
+        mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.4));
       }
 
       main {
