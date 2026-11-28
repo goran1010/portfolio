@@ -130,6 +130,8 @@
   --hover-surface: rgba(16, 185, 129, 0.14);
   --focus-ring: rgba(4, 120, 87, 0.85);
   --grid-dot: rgba(4, 120, 87, 0.2);
+  --tag-bg: rgba(16, 185, 129, 0.12);
+  --tag-text: #065f46;
   --card-shadow: 0 16px 42px rgba(15, 23, 42, 0.12);
   --card-shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
@@ -147,6 +149,8 @@
   --hover-surface: rgba(52, 211, 153, 0.13);
   --focus-ring: rgba(110, 231, 183, 0.52);
   --grid-dot: rgba(52, 211, 153, 0.22);
+  --tag-bg: rgba(52, 211, 153, 0.12);
+  --tag-text: #34d399;
   --card-shadow: 0 20px 44px rgba(2, 6, 23, 0.48);
   --card-shadow-soft: 0 12px 28px rgba(2, 6, 23, 0.36);
 }

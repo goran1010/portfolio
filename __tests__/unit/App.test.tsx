@@ -72,7 +72,7 @@ describe("App", () => {
     expect(screen.getByRole("link", { name: "Vještine" })).toBeInTheDocument();
     expect(
       screen.getByRole("region", { name: "Open-source i istraživanje" }),
-    ).toHaveTextContent("maintainer od maja 2026");
+    ).toHaveTextContent("05/2026 - danas");
     expect(screen.getByRole("region", { name: "Projekti" })).toHaveTextContent(
       "Open-source portal",
     );

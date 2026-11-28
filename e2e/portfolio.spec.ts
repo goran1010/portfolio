@@ -56,7 +56,10 @@ for (const language of [
         page.getByRole("main").getByRole("region").first(),
       ).toHaveAccessibleName(language.contact);
       await expect(
-        page.getByRole("heading", { name: "The Odin Project", exact: true }),
+        page.getByRole("heading", {
+          name: "The Odin Project maintainer",
+          exact: true,
+        }),
       ).toBeVisible();
       await expect(
         page.getByRole("heading", { name: "Atlas Univerziteta", exact: true }),

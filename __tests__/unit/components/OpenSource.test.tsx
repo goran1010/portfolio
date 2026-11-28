@@ -7,35 +7,61 @@ describe("OpenSource", () => {
     {
       language: "en",
       heading: "Open source & research",
-      role: "maintainer since May 2026",
-      period: "November 2025 - October 2026",
+      metrName: "METR research",
+      maintainerDate: "May 2026 - present",
+      metrDate: "Nov 2025 - Oct 2026",
     },
     {
       language: "sr",
       heading: "Open-source i istraživanje",
-      role: "maintainer od maja 2026",
-      period: "Novembar 2025 - oktobar 2026",
+      metrName: "METR istraživanje",
+      maintainerDate: "05/2026 - danas",
+      metrDate: "11/2025 - 10/2026",
     },
   ])(
-    "renders the CV experience in $language",
-    ({ language, heading, role, period }) => {
+    "renders the timeline newest first in $language",
+    ({ language, heading, metrName, maintainerDate, metrDate }) => {
       localStorage.setItem("language", language);
 
       renderWithProviders(<OpenSource />);
 
       const section = screen.getByRole("region", { name: heading });
-      const odin = within(section).getByRole("article", {
-        name: "The Odin Project",
-      });
-      const metr = within(section).getByRole("article", { name: "METR" });
+      const maintainerName = "The Odin Project maintainer";
+      const contributorName = "The Odin Project contributor";
 
-      expect(odin).toHaveTextContent(role);
-      expect(odin).toHaveTextContent("Full Stack JavaScript");
-      expect(odin).toHaveTextContent("ESLint");
-      expect(metr).toHaveTextContent(period);
+      expect(
+        within(section)
+          .getAllByRole("heading", { level: 3 })
+          .map((milestone) => milestone.textContent),
+      ).toEqual([maintainerName, metrName, contributorName]);
+
+      const maintainer = within(section).getByRole("article", {
+        name: maintainerName,
+      });
+      const metr = within(section).getByRole("article", { name: metrName });
+      const contributor = within(section).getByRole("article", {
+        name: contributorName,
+      });
+
+      expect(maintainer).toHaveTextContent(maintainerDate);
+      expect(maintainer).toHaveTextContent("ESLint");
+      expect(metr).toHaveTextContent(metrDate);
       expect(metr).toHaveTextContent("200+");
+      expect(contributor).toHaveTextContent("2025");
+      expect(contributor).toHaveTextContent("Full Stack JavaScript");
     },
   );
+
+  test("gives every date a machine-readable time", () => {
+    localStorage.setItem("language", "en");
+
+    renderWithProviders(<OpenSource />);
+
+    expect(screen.getByText("May 2026")).toHaveAttribute("datetime", "2026-05");
+    expect(screen.getByText("Nov 2025")).toHaveAttribute("datetime", "2025-11");
+    expect(screen.getByText("Oct 2026")).toHaveAttribute("datetime", "2026-10");
+    expect(screen.getByText("2025")).toHaveAttribute("datetime", "2025");
+  });
 
   test("filters the public GitHub search to merged PRs by the right author and organization", () => {
     localStorage.setItem("language", "en");
@@ -63,8 +89,10 @@ describe("OpenSource", () => {
 
     renderWithProviders(<OpenSource />);
 
-    const odin = screen.getByRole("article", { name: "The Odin Project" });
-    const metr = screen.getByRole("article", { name: "METR" });
+    const odin = screen.getByRole("article", {
+      name: "The Odin Project maintainer",
+    });
+    const metr = screen.getByRole("article", { name: "METR research" });
 
     expect(
       within(odin).getByRole("link", { name: /^GitHub / }),
