@@ -2,6 +2,8 @@ type ProjectLinkKind = "live" | "code" | "frontend" | "backend";
 
 interface Project {
   id: "atlas" | "waldo";
+  language: "TypeScript" | "JavaScript";
+  license: string | null;
   technologies: readonly string[];
   links: readonly { kind: ProjectLinkKind; href: string }[];
 }
@@ -9,6 +11,8 @@ interface Project {
 const PROJECTS = [
   {
     id: "atlas",
+    language: "TypeScript",
+    license: "AGPL-3.0",
     technologies: [
       "React",
       "TypeScript",
@@ -24,6 +28,8 @@ const PROJECTS = [
   },
   {
     id: "waldo",
+    language: "JavaScript",
+    license: null,
     technologies: ["React", "Express", "Prisma", "JWT"],
     links: [
       {

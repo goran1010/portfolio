@@ -57,7 +57,11 @@ describe("Projects", () => {
     expect(
       within(atlas).getByRole("link", { name: /^Live app / }),
     ).toHaveAttribute("href", "https://atlasuniverziteta.com");
-    expect(within(atlas).getByRole("link", { name: /^Code / })).toHaveAttribute(
+    expect(
+      within(atlas).getByRole("link", {
+        name: /^Code: goran1010\/atlas-univerziteta /,
+      }),
+    ).toHaveAttribute(
       "href",
       "https://github.com/goran1010/atlas-univerziteta",
     );
@@ -71,10 +75,46 @@ describe("Projects", () => {
     const waldo = screen.getByRole("article", { name: "Where's Waldo?" });
     expect(within(waldo).getAllByRole("link")).toHaveLength(2);
     expect(
-      within(waldo).getByRole("link", { name: /^Frontend / }),
+      within(waldo).getByRole("link", {
+        name: /^Frontend: goran1010\/waldo-front-end /,
+      }),
     ).toHaveAttribute("href", "https://github.com/goran1010/waldo-front-end");
     expect(
-      within(waldo).getByRole("link", { name: /^Backend / }),
+      within(waldo).getByRole("link", {
+        name: /^Backend: goran1010\/waldo-back-end /,
+      }),
     ).toHaveAttribute("href", "https://github.com/goran1010/waldo-back-end");
   });
+
+  test.each([
+    {
+      language: "en",
+      atlasLanguage: "Language: TypeScript",
+      waldoLanguage: "Language: JavaScript",
+      atlasLicense: "License: AGPL-3.0",
+      license: "License",
+    },
+    {
+      language: "sr",
+      atlasLanguage: "Programski jezik: TypeScript",
+      waldoLanguage: "Programski jezik: JavaScript",
+      atlasLicense: "Licenca: AGPL-3.0",
+      license: "Licenca",
+    },
+  ])(
+    "labels each repository's language and license in $language",
+    ({ language, atlasLanguage, waldoLanguage, atlasLicense, license }) => {
+      localStorage.setItem("language", language);
+
+      renderWithProviders(<Projects />);
+
+      const atlas = screen.getByRole("article", { name: "Atlas Univerziteta" });
+      const waldo = screen.getByRole("article", { name: "Where's Waldo?" });
+
+      expect(atlas).toHaveTextContent(atlasLanguage);
+      expect(atlas).toHaveTextContent(atlasLicense);
+      expect(waldo).toHaveTextContent(waldoLanguage);
+      expect(waldo).not.toHaveTextContent(license);
+    },
+  );
 });

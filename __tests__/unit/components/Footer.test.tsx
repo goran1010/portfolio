@@ -16,11 +16,14 @@ describe("Footer", () => {
     expect(screen.getByText("© 2027 Goran Jović")).toBeInTheDocument();
   });
 
-  test("links to the site's source on GitHub", () => {
+  test("links to the site's source on GitHub and names its license", () => {
     renderWithProviders(<Footer />);
 
     expect(
-      screen.getByRole("link", { name: "Source code (opens in new tab)" }),
+      screen.getByRole("link", {
+        name: "Source code: goran1010/portfolio (opens in new tab)",
+      }),
     ).toHaveAttribute("href", "https://github.com/goran1010/portfolio");
+    expect(screen.getByRole("contentinfo")).toHaveTextContent("MIT License");
   });
 });

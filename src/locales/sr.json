@@ -72,6 +72,8 @@
       "description": "Interaktivna web igra sa zumiranjem slike, mjerenjem vremena i rang-listom. Koristi React frontend i zaseban Express/Prisma API sa JWT autentifikacijom."
     },
     "technologies": "Tehnologije",
+    "language": "Programski jezik",
+    "license": "Licenca",
     "links": {
       "live": "Live app",
       "code": "Code",
@@ -89,6 +91,7 @@
     }
   },
   "footer": {
-    "source": "Izvorni kod"
+    "source": "Izvorni kod",
+    "license": "MIT licenca"
   }
 }

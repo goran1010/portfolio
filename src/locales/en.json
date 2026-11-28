@@ -72,6 +72,8 @@
       "description": "A browser game with a zoomable image, timed gameplay, and a leaderboard. The React frontend connects to a separate Express/Prisma API with JWT authentication."
     },
     "technologies": "Technologies",
+    "language": "Language",
+    "license": "License",
     "links": {
       "live": "Live app",
       "code": "Code",
@@ -89,6 +91,7 @@
     }
   },
   "footer": {
-    "source": "Source code"
+    "source": "Source code",
+    "license": "MIT License"
   }
 }
