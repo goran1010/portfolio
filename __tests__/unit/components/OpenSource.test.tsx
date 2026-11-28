@@ -8,13 +8,13 @@ describe("OpenSource", () => {
       language: "en",
       heading: "Open source & research",
       role: "maintainer since May 2026",
-      period: "November 2025 - present",
+      period: "November 2025 - October 2026",
     },
     {
       language: "sr",
       heading: "Open-source i istraživanje",
       role: "maintainer od maja 2026",
-      period: "Novembar 2025 - danas",
+      period: "Novembar 2025 - oktobar 2026",
     },
   ])(
     "renders the CV experience in $language",
