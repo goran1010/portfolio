@@ -93,6 +93,7 @@
   --border-color: rgba(16, 185, 129, 0.45);
   --hover-surface: rgba(16, 185, 129, 0.14);
   --focus-ring: rgba(4, 120, 87, 0.85);
+  --grid-dot: rgba(4, 120, 87, 0.2);
   --card-shadow: 0 16px 42px rgba(15, 23, 42, 0.12);
   --card-shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
@@ -109,6 +110,7 @@
   --border-color: rgba(148, 163, 184, 0.33);
   --hover-surface: rgba(52, 211, 153, 0.13);
   --focus-ring: rgba(110, 231, 183, 0.52);
+  --grid-dot: rgba(52, 211, 153, 0.22);
   --card-shadow: 0 20px 44px rgba(2, 6, 23, 0.48);
   --card-shadow-soft: 0 12px 28px rgba(2, 6, 23, 0.36);
 }
@@ -121,9 +123,28 @@
   }
 
   body {
+    position: relative;
+    isolation: isolate;
     background: var(--app-bg);
     color: var(--text-primary);
     min-height: 100dvh;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 44rem;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(
+      to bottom,
+      #000,
+      rgb(0 0 0 / 0.6) 45%,
+      transparent
+    );
+    pointer-events: none;
   }
 
   #root {
