@@ -25,7 +25,7 @@ function ProjectCard({ project }: { project: Project }) {
         {project.technologies.map((technology) => (
           <li
             key={technology}
-            className="rounded-md border border-(--border-color) px-2 py-1 text-xs font-medium"
+            className="rounded-md border border-(--border-color) px-2 py-1 font-mono text-xs"
           >
             {technology}
           </li>

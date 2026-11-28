@@ -23,6 +23,12 @@ function Section({
       className={`flex flex-col gap-4 ${className}`}
     >
       <h2 id={headingId} className="text-2xl font-bold">
+        <span
+          aria-hidden="true"
+          className="mr-2 font-mono text-[0.85em] font-medium text-(--accent-text)"
+        >
+          ##
+        </span>
         {t(`sections.${id}`)}
       </h2>
       {children}
