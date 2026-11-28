@@ -5,6 +5,12 @@
 [build.environment]
   NODE_VERSION = "24"
 
+[[redirects]]
+  from = "https://goranjovic.netlify.app/*"
+  to = "https://www.goranjovic.dev/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
