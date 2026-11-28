@@ -47,9 +47,12 @@ try {
       },
       CONTACT_LINKS.github.replace("https://", ""),
     );
-    await page.locator("#website").evaluate((element, website) => {
-      element.textContent = website;
-    }, new URL(canonicalUrl).hostname);
+    await page.locator("#website").evaluate(
+      (element, website) => {
+        element.textContent = website;
+      },
+      new URL(canonicalUrl).hostname.replace(/^www\./, ""),
+    );
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, (image) => image.decode()));

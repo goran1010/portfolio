@@ -404,7 +404,7 @@ test("social metadata references a valid 1200x630 image", async ({
   request,
 }) => {
   await page.goto("/");
-  const imageUrl = "https://goranjovic.netlify.app/images/og-image.png";
+  const imageUrl = "https://www.goranjovic.dev/images/og-image.png";
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
     imageUrl,
