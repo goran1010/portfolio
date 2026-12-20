@@ -9,14 +9,14 @@ describe("OpenSource", () => {
       heading: "Open source & research",
       metrName: "METR research",
       maintainerDate: "May 2026 - present",
-      metrDate: "Nov 2025 - Oct 2026",
+      metrDate: "Nov 2025 - Nov 2026",
     },
     {
       language: "sr",
       heading: "Open-source i istraživanje",
       metrName: "METR istraživanje",
       maintainerDate: "05/2026 - danas",
-      metrDate: "11/2025 - 10/2026",
+      metrDate: "11/2025 - 11/2026",
     },
   ])(
     "renders the timeline newest first in $language",
@@ -59,7 +59,7 @@ describe("OpenSource", () => {
 
     expect(screen.getByText("May 2026")).toHaveAttribute("datetime", "2026-05");
     expect(screen.getByText("Nov 2025")).toHaveAttribute("datetime", "2025-11");
-    expect(screen.getByText("Oct 2026")).toHaveAttribute("datetime", "2026-10");
+    expect(screen.getByText("Nov 2026")).toHaveAttribute("datetime", "2026-11");
     expect(screen.getByText("2025")).toHaveAttribute("datetime", "2025");
   });
 

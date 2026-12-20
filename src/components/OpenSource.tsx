@@ -103,7 +103,7 @@ function OpenSource() {
           date={
             <>
               <time dateTime="2025-11">{t("openSource.metr.start")}</time> -{" "}
-              <time dateTime="2026-10">{t("openSource.metr.end")}</time>
+              <time dateTime="2026-11">{t("openSource.metr.end")}</time>
             </>
           }
         >
