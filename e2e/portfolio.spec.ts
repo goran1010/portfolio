@@ -65,7 +65,7 @@ for (const language of [
         page.getByRole("heading", { name: "Atlas Univerziteta", exact: true }),
       ).toBeVisible();
       await expect(
-        page.getByRole("heading", { name: "Where's Waldo?", exact: true }),
+        page.getByRole("heading", { name: "CVGuider", exact: true }),
       ).toBeVisible();
       await expect(
         page

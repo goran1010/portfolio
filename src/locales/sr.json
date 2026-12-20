@@ -73,18 +73,20 @@
       "name": "Atlas Univerziteta",
       "description": "Open-source portal o univerzitetima i studijskim programima u Bosni i Hercegovini, Srbiji, Hrvatskoj i Crnoj Gori. Omogućava pretragu, prijavu korisnika i slanje prijedloga za ispravke podataka koje administrator provjerava."
     },
-    "waldo": {
-      "name": "Where's Waldo?",
-      "description": "Interaktivna web igra sa zumiranjem slike, mjerenjem vremena i rang-listom. Koristi React frontend i zaseban Express/Prisma API sa JWT autentifikacijom."
+    "cvGuider": {
+      "name": "CVGuider",
+      "description": "Open-source alat za izradu i uređivanje CV-ja uz opcionalnu AI pomoć i izbor savjeta koje AI prati. CV se čuva u pregledaču i može se izvesti u PDF i Markdown."
+    },
+    "waypoint": {
+      "name": "Open Source Waypoint",
+      "description": "Open-source platforma za pregled GitHub repozitorijuma, prijavljenih problema i pull requestova. U ranoj fazi razvoja."
     },
     "technologies": "Tehnologije",
     "language": "Programski jezik",
     "license": "Licenca",
     "links": {
       "live": "Live app",
-      "code": "Code",
-      "frontend": "Frontend",
-      "backend": "Backend"
+      "code": "Code"
     },
     "moreOnGithub": "Više na GitHubu"
   },

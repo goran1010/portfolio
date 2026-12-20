@@ -29,18 +29,16 @@ describe("Projects", () => {
       const atlas = within(section).getByRole("article", {
         name: "Atlas Univerziteta",
       });
-      const waldo = within(section).getByRole("article", {
-        name: "Where's Waldo?",
-      });
 
-      expect(within(section).getAllByRole("article")).toHaveLength(2);
+      expect(
+        within(section)
+          .getAllByRole("heading", { level: 3 })
+          .map((project) => project.textContent),
+      ).toEqual(["Atlas Univerziteta", "CVGuider", "Open Source Waypoint"]);
       expect(atlas).toHaveTextContent(description);
       expect(
         within(atlas).getByRole("list", { name: technologies }),
       ).toHaveTextContent("PostgreSQL");
-      expect(
-        within(waldo).getByRole("list", { name: technologies }),
-      ).toHaveTextContent("Prisma");
       expect(within(section).getByRole("link", { name: more })).toHaveAttribute(
         "href",
         "https://github.com/goran1010",
@@ -48,73 +46,77 @@ describe("Projects", () => {
     },
   );
 
-  test("links Atlas to its live app and source repository", () => {
+  test.each([
+    {
+      name: "Atlas Univerziteta",
+      live: "https://atlasuniverziteta.com",
+      repository: "goran1010/atlas-univerziteta",
+    },
+    {
+      name: "CVGuider",
+      live: "https://cv-guider.goranjovic.dev",
+      repository: "goran1010/cv-guider",
+    },
+  ])(
+    "links $name to its live app and source repository",
+    ({ name, live, repository }) => {
+      localStorage.setItem("language", "en");
+
+      renderWithProviders(<Projects />);
+
+      const project = screen.getByRole("article", { name });
+      expect(
+        within(project).getByRole("link", { name: /^Live app / }),
+      ).toHaveAttribute("href", live);
+      expect(
+        within(project).getByRole("link", {
+          name: new RegExp(`^Code: ${repository} `),
+        }),
+      ).toHaveAttribute("href", `https://github.com/${repository}`);
+    },
+  );
+
+  test("links Open Source Waypoint only to its source repository", () => {
     localStorage.setItem("language", "en");
 
     renderWithProviders(<Projects />);
 
-    const atlas = screen.getByRole("article", { name: "Atlas Univerziteta" });
+    const waypoint = screen.getByRole("article", {
+      name: "Open Source Waypoint",
+    });
+    expect(within(waypoint).getAllByRole("link")).toHaveLength(1);
     expect(
-      within(atlas).getByRole("link", { name: /^Live app / }),
-    ).toHaveAttribute("href", "https://atlasuniverziteta.com");
-    expect(
-      within(atlas).getByRole("link", {
-        name: /^Code: goran1010\/atlas-univerziteta /,
+      within(waypoint).getByRole("link", {
+        name: /^Code: goran1010\/open-source-waypoint /,
       }),
     ).toHaveAttribute(
       "href",
-      "https://github.com/goran1010/atlas-univerziteta",
+      "https://github.com/goran1010/open-source-waypoint",
     );
-  });
-
-  test("links Waldo only to the frontend and backend repositories", () => {
-    localStorage.setItem("language", "en");
-
-    renderWithProviders(<Projects />);
-
-    const waldo = screen.getByRole("article", { name: "Where's Waldo?" });
-    expect(within(waldo).getAllByRole("link")).toHaveLength(2);
-    expect(
-      within(waldo).getByRole("link", {
-        name: /^Frontend: goran1010\/waldo-front-end /,
-      }),
-    ).toHaveAttribute("href", "https://github.com/goran1010/waldo-front-end");
-    expect(
-      within(waldo).getByRole("link", {
-        name: /^Backend: goran1010\/waldo-back-end /,
-      }),
-    ).toHaveAttribute("href", "https://github.com/goran1010/waldo-back-end");
   });
 
   test.each([
     {
       language: "en",
-      atlasLanguage: "Language: TypeScript",
-      waldoLanguage: "Language: JavaScript",
-      atlasLicense: "License: AGPL-3.0",
-      license: "License",
+      repositoryLanguage: "Language: TypeScript",
+      license: "License: AGPL-3.0",
     },
     {
       language: "sr",
-      atlasLanguage: "Programski jezik: TypeScript",
-      waldoLanguage: "Programski jezik: JavaScript",
-      atlasLicense: "Licenca: AGPL-3.0",
-      license: "Licenca",
+      repositoryLanguage: "Programski jezik: TypeScript",
+      license: "Licenca: AGPL-3.0",
     },
   ])(
     "labels each repository's language and license in $language",
-    ({ language, atlasLanguage, waldoLanguage, atlasLicense, license }) => {
+    ({ language, repositoryLanguage, license }) => {
       localStorage.setItem("language", language);
 
       renderWithProviders(<Projects />);
 
-      const atlas = screen.getByRole("article", { name: "Atlas Univerziteta" });
-      const waldo = screen.getByRole("article", { name: "Where's Waldo?" });
-
-      expect(atlas).toHaveTextContent(atlasLanguage);
-      expect(atlas).toHaveTextContent(atlasLicense);
-      expect(waldo).toHaveTextContent(waldoLanguage);
-      expect(waldo).not.toHaveTextContent(license);
+      for (const project of screen.getAllByRole("article")) {
+        expect(project).toHaveTextContent(repositoryLanguage);
+        expect(project).toHaveTextContent(license);
+      }
     },
   );
 });

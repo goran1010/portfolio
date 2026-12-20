@@ -1,9 +1,9 @@
-type ProjectLinkKind = "live" | "code" | "frontend" | "backend";
+type ProjectLinkKind = "live" | "code";
 
 interface Project {
-  id: "atlas" | "waldo";
-  language: "TypeScript" | "JavaScript";
-  license: string | null;
+  id: "atlas" | "cvGuider" | "waypoint";
+  language: "TypeScript";
+  license: string;
   technologies: readonly string[];
   links: readonly { kind: ProjectLinkKind; href: string }[];
 }
@@ -27,16 +27,32 @@ const PROJECTS = [
     ],
   },
   {
-    id: "waldo",
-    language: "JavaScript",
-    license: null,
-    technologies: ["React", "Express", "Prisma", "JWT"],
+    id: "cvGuider",
+    language: "TypeScript",
+    license: "AGPL-3.0",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Express",
+      "Zod",
+      "Docker",
+      "Playwright",
+    ],
+    links: [
+      { kind: "live", href: "https://cv-guider.goranjovic.dev" },
+      { kind: "code", href: "https://github.com/goran1010/cv-guider" },
+    ],
+  },
+  {
+    id: "waypoint",
+    language: "TypeScript",
+    license: "AGPL-3.0",
+    technologies: ["React", "TypeScript", "Express", "Zod", "Tailwind CSS"],
     links: [
       {
-        kind: "frontend",
-        href: "https://github.com/goran1010/waldo-front-end",
+        kind: "code",
+        href: "https://github.com/goran1010/open-source-waypoint",
       },
-      { kind: "backend", href: "https://github.com/goran1010/waldo-back-end" },
     ],
   },
 ] as const satisfies readonly Project[];

@@ -7,7 +7,6 @@ import type { Project } from "../data/projects";
 
 const LANGUAGE_DOT_CLASSES = {
   TypeScript: "bg-[#3178c6]",
-  JavaScript: "bg-[#f1e05a]",
 } as const satisfies Record<Project["language"], string>;
 
 function repositoryName(href: string) {
@@ -81,12 +80,10 @@ function ProjectCard({ project }: { project: Project }) {
             )}
           </ExternalLink>
         ))}
-        {project.license !== null && (
-          <p className="font-normal text-(--text-muted)">
-            <span className="sr-only">{t("projects.license")}:</span>{" "}
-            {project.license}
-          </p>
-        )}
+        <p className="font-normal text-(--text-muted)">
+          <span className="sr-only">{t("projects.license")}:</span>{" "}
+          {project.license}
+        </p>
       </div>
     </article>
   );

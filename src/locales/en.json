@@ -73,18 +73,20 @@
       "name": "Atlas Univerziteta",
       "description": "An open-source directory of universities and study programs in Bosnia and Herzegovina, Serbia, Croatia, and Montenegro. Includes search, user sign-in, and administrator review of suggested data corrections."
     },
-    "waldo": {
-      "name": "Where's Waldo?",
-      "description": "A browser game with a zoomable image, timed gameplay, and a leaderboard. The React frontend connects to a separate Express/Prisma API with JWT authentication."
+    "cvGuider": {
+      "name": "CVGuider",
+      "description": "An open-source CV builder with optional AI guidance based on advice sources you choose. CVs are saved in the browser and can be exported to PDF and Markdown."
+    },
+    "waypoint": {
+      "name": "Open Source Waypoint",
+      "description": "An open-source platform for exploring GitHub repositories, issues, and pull requests. In early development."
     },
     "technologies": "Technologies",
     "language": "Language",
     "license": "License",
     "links": {
       "live": "Live app",
-      "code": "Code",
-      "frontend": "Frontend",
-      "backend": "Backend"
+      "code": "Code"
     },
     "moreOnGithub": "More on GitHub"
   },
