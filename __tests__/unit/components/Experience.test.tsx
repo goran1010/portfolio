@@ -1,8 +1,8 @@
 import { screen, within } from "@testing-library/react";
-import { OpenSource } from "../../../src/components/OpenSource";
+import { Experience } from "../../../src/components/Experience";
 import { renderWithProviders } from "../../utils/renderWithProviders";
 
-describe("OpenSource", () => {
+describe("Experience", () => {
   test.each([
     {
       language: "en",
@@ -23,7 +23,7 @@ describe("OpenSource", () => {
     ({ language, heading, metrName, maintainerDate, metrDate }) => {
       localStorage.setItem("language", language);
 
-      renderWithProviders(<OpenSource />);
+      renderWithProviders(<Experience />);
 
       const section = screen.getByRole("region", { name: heading });
       const maintainerName = "The Odin Project maintainer";
@@ -55,7 +55,7 @@ describe("OpenSource", () => {
   test("gives every date a machine-readable time", () => {
     localStorage.setItem("language", "en");
 
-    renderWithProviders(<OpenSource />);
+    renderWithProviders(<Experience />);
 
     expect(screen.getByText("May 2026")).toHaveAttribute("datetime", "2026-05");
     expect(screen.getByText("Nov 2025")).toHaveAttribute("datetime", "2025-11");
@@ -66,7 +66,7 @@ describe("OpenSource", () => {
   test("filters the public GitHub search to merged PRs by the right author and organization", () => {
     localStorage.setItem("language", "en");
 
-    renderWithProviders(<OpenSource />);
+    renderWithProviders(<Experience />);
 
     const link = screen.getByRole("link", { name: /^Merged pull requests / });
     const url = new URL(link.getAttribute("href") ?? "");
@@ -87,7 +87,7 @@ describe("OpenSource", () => {
   test("links to the organizations' public pages", () => {
     localStorage.setItem("language", "en");
 
-    renderWithProviders(<OpenSource />);
+    renderWithProviders(<Experience />);
 
     const odin = screen.getByRole("article", {
       name: "The Odin Project maintainer",

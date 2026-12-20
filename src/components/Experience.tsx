@@ -63,7 +63,7 @@ function Milestone({
   );
 }
 
-function OpenSource() {
+function Experience() {
   const { t } = useLanguage();
 
   return (
@@ -72,43 +72,43 @@ function OpenSource() {
         <Milestone
           id="odin-maintainer"
           title="The Odin Project"
-          label={t("openSource.odin.maintainer.label")}
+          label={t("experience.odin.maintainer.label")}
           date={
             <>
               <time dateTime="2026-05">
-                {t("openSource.odin.maintainer.start")}
+                {t("experience.odin.maintainer.start")}
               </time>{" "}
-              - {t("openSource.present")}
+              - {t("experience.present")}
             </>
           }
           isCurrent
         >
           <ul className="list-disc space-y-2 pl-5">
-            <li>{t("openSource.odin.maintainer.review")}</li>
-            <li>{t("openSource.odin.maintainer.tooling")}</li>
+            <li>{t("experience.odin.maintainer.review")}</li>
+            <li>{t("experience.odin.maintainer.tooling")}</li>
           </ul>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
             <ExternalLink href="https://github.com/TheOdinProject">
               GitHub
             </ExternalLink>
             <ExternalLink href={mergedPullRequestsUrl}>
-              {t("openSource.odin.mergedPullRequests")}
+              {t("experience.odin.mergedPullRequests")}
             </ExternalLink>
           </div>
         </Milestone>
         <Milestone
           id="metr"
           title="METR"
-          label={t("openSource.metr.label")}
+          label={t("experience.metr.label")}
           date={
             <>
-              <time dateTime="2025-11">{t("openSource.metr.start")}</time> -{" "}
-              <time dateTime="2026-11">{t("openSource.metr.end")}</time>
+              <time dateTime="2025-11">{t("experience.metr.start")}</time> -{" "}
+              <time dateTime="2026-11">{t("experience.metr.end")}</time>
             </>
           }
         >
-          <p className="font-medium">{t("openSource.metr.study")}</p>
-          <p>{t("openSource.metr.description")}</p>
+          <p className="font-medium">{t("experience.metr.study")}</p>
+          <p>{t("experience.metr.description")}</p>
           <p className="text-sm font-medium">
             <ExternalLink href="https://metr.org/">metr.org</ExternalLink>
           </p>
@@ -116,18 +116,18 @@ function OpenSource() {
         <Milestone
           id="odin-contributor"
           title="The Odin Project"
-          label={t("openSource.odin.contributor.label")}
+          label={t("experience.odin.contributor.label")}
           date={
             <time dateTime="2025">
-              {t("openSource.odin.contributor.start")}
+              {t("experience.odin.contributor.start")}
             </time>
           }
         >
-          <p>{t("openSource.odin.contributor.curriculum")}</p>
+          <p>{t("experience.odin.contributor.curriculum")}</p>
         </Milestone>
       </ol>
     </Section>
   );
 }
 
-export { OpenSource };
+export { Experience };
