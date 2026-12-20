@@ -6,21 +6,36 @@ describe("Experience", () => {
   test.each([
     {
       language: "en",
-      heading: "Open source & research",
+      heading: "Experience",
+      micro1Name: "micro1 contract",
+      micro1Date: "Dec 2026 - present",
+      micro1Role: "Software Engineering Expert",
       metrName: "METR research",
       maintainerDate: "May 2026 - present",
       metrDate: "Nov 2025 - Nov 2026",
     },
     {
       language: "sr",
-      heading: "Open-source i istraživanje",
+      heading: "Iskustvo",
+      micro1Name: "micro1 ugovorni angažman",
+      micro1Date: "12/2026 - danas",
+      micro1Role: "Stručni saradnik za razvoj softvera",
       metrName: "METR istraživanje",
       maintainerDate: "05/2026 - danas",
       metrDate: "11/2025 - 11/2026",
     },
   ])(
     "renders the timeline newest first in $language",
-    ({ language, heading, metrName, maintainerDate, metrDate }) => {
+    ({
+      language,
+      heading,
+      micro1Name,
+      micro1Date,
+      micro1Role,
+      metrName,
+      maintainerDate,
+      metrDate,
+    }) => {
       localStorage.setItem("language", language);
 
       renderWithProviders(<Experience />);
@@ -33,7 +48,11 @@ describe("Experience", () => {
         within(section)
           .getAllByRole("heading", { level: 3 })
           .map((milestone) => milestone.textContent),
-      ).toEqual([maintainerName, metrName, contributorName]);
+      ).toEqual([micro1Name, maintainerName, metrName, contributorName]);
+
+      const micro1 = within(section).getByRole("article", { name: micro1Name });
+      expect(micro1).toHaveTextContent(micro1Date);
+      expect(micro1).toHaveTextContent(micro1Role);
 
       const maintainer = within(section).getByRole("article", {
         name: maintainerName,
@@ -57,6 +76,7 @@ describe("Experience", () => {
 
     renderWithProviders(<Experience />);
 
+    expect(screen.getByText("Dec 2026")).toHaveAttribute("datetime", "2026-12");
     expect(screen.getByText("May 2026")).toHaveAttribute("datetime", "2026-05");
     expect(screen.getByText("Nov 2025")).toHaveAttribute("datetime", "2025-11");
     expect(screen.getByText("Nov 2026")).toHaveAttribute("datetime", "2026-11");

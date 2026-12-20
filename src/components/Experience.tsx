@@ -70,6 +70,21 @@ function Experience() {
     <Section id="experience">
       <ol className="mt-2">
         <Milestone
+          id="micro1"
+          title="micro1"
+          label={t("experience.micro1.label")}
+          date={
+            <>
+              <time dateTime="2026-12">{t("experience.micro1.start")}</time> -{" "}
+              {t("experience.present")}
+            </>
+          }
+          isCurrent
+        >
+          <p className="font-medium">{t("experience.micro1.role")}</p>
+          <p>{t("experience.micro1.description")}</p>
+        </Milestone>
+        <Milestone
           id="odin-maintainer"
           title="The Odin Project"
           label={t("experience.odin.maintainer.label")}

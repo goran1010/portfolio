@@ -10,7 +10,7 @@
   },
   "sections": {
     "about": "About",
-    "experience": "Open source & research",
+    "experience": "Experience",
     "projects": "Projects",
     "skills": "Skills",
     "contact": "Contact"
@@ -40,6 +40,12 @@
   },
   "experience": {
     "present": "present",
+    "micro1": {
+      "start": "Dec 2026",
+      "label": "contract",
+      "role": "Software Engineering Expert",
+      "description": "I reproduce software bugs in isolated environments and document findings for AI model evaluation."
+    },
     "odin": {
       "maintainer": {
         "start": "May 2026",

@@ -70,9 +70,9 @@ describe("App", () => {
     );
     await user.click(screen.getByRole("button", { name: "Otvori navigaciju" }));
     expect(screen.getByRole("link", { name: "Vještine" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("region", { name: "Open-source i istraživanje" }),
-    ).toHaveTextContent("05/2026 - danas");
+    expect(screen.getByRole("region", { name: "Iskustvo" })).toHaveTextContent(
+      "05/2026 - danas",
+    );
     expect(screen.getByRole("region", { name: "Projekti" })).toHaveTextContent(
       "Open-source portal",
     );

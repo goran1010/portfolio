@@ -50,7 +50,7 @@ describe("Header", () => {
 
     expect(navLinks()).toEqual([
       ["About", "#about"],
-      ["Open source & research", "#experience"],
+      ["Experience", "#experience"],
       ["Projects", "#projects"],
       ["Skills", "#skills"],
       ["Contact", "#contact"],
@@ -67,7 +67,7 @@ describe("Header", () => {
     ).toBeInTheDocument();
     expect(navLinks().map(([text]) => text)).toEqual([
       "O meni",
-      "Open-source i istraživanje",
+      "Iskustvo",
       "Projekti",
       "Vještine",
       "Kontakt",
@@ -139,9 +139,7 @@ describe("Header", () => {
     await user.tab();
     expect(screen.getByRole("link", { name: "About" })).toHaveFocus();
     await user.tab();
-    expect(
-      screen.getByRole("link", { name: "Open source & research" }),
-    ).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Experience" })).toHaveFocus();
     await user.keyboard("{Escape}");
 
     expect(toggle).toHaveFocus();

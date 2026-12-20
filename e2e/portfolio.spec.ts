@@ -14,7 +14,7 @@ for (const language of [
     closeMenu: "Close navigation",
     sections: [
       { id: "about", name: "About" },
-      { id: "experience", name: "Open source & research" },
+      { id: "experience", name: "Experience" },
       { id: "projects", name: "Projects" },
       { id: "skills", name: "Skills" },
       { id: "contact", name: "Contact" },
@@ -31,7 +31,7 @@ for (const language of [
     closeMenu: "Zatvori navigaciju",
     sections: [
       { id: "about", name: "O meni" },
-      { id: "experience", name: "Open-source i istraživanje" },
+      { id: "experience", name: "Iskustvo" },
       { id: "projects", name: "Projekti" },
       { id: "skills", name: "Vještine" },
       { id: "contact", name: "Kontakt" },

@@ -10,7 +10,7 @@
   },
   "sections": {
     "about": "O meni",
-    "experience": "Open-source i istraživanje",
+    "experience": "Iskustvo",
     "projects": "Projekti",
     "skills": "Vještine",
     "contact": "Kontakt"
@@ -40,6 +40,12 @@
   },
   "experience": {
     "present": "danas",
+    "micro1": {
+      "start": "12/2026",
+      "label": "ugovorni angažman",
+      "role": "Stručni saradnik za razvoj softvera",
+      "description": "Reprodukujem greške u izolovanom okruženju i dokumentujem nalaze za procjenu AI modela."
+    },
     "odin": {
       "maintainer": {
         "start": "05/2026",
