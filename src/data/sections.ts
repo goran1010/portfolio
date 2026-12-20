@@ -1,9 +1,9 @@
 const SECTION_IDS = [
+  "contact",
   "about",
   "experience",
   "projects",
   "skills",
-  "contact",
 ] as const;
 
 type SectionId = (typeof SECTION_IDS)[number];

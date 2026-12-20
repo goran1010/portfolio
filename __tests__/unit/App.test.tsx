@@ -38,6 +38,20 @@ describe("App", () => {
     }
   });
 
+  test("lists the nav links in the order of the sections on the page", async () => {
+    const { user } = renderWithProviders(<App />);
+    await user.click(screen.getByRole("button", { name: "Open navigation" }));
+
+    const nav = screen.getByRole("navigation", { name: "Page sections" });
+    const sections = within(screen.getByRole("main")).getAllByRole("region");
+
+    expect(
+      within(nav)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(sections.map((section) => `#${section.id}`));
+  });
+
   test("switches the page text to Serbian from the language switcher", async () => {
     localStorage.setItem("language", "en");
     const { user } = renderWithProviders(<App />);

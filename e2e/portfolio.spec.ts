@@ -13,11 +13,11 @@ for (const language of [
     openMenu: "Open navigation",
     closeMenu: "Close navigation",
     sections: [
+      { id: "contact", name: "Contact" },
       { id: "about", name: "About" },
       { id: "experience", name: "Experience" },
       { id: "projects", name: "Projects" },
       { id: "skills", name: "Skills" },
-      { id: "contact", name: "Contact" },
     ],
   },
   {
@@ -30,11 +30,11 @@ for (const language of [
     openMenu: "Otvori navigaciju",
     closeMenu: "Zatvori navigaciju",
     sections: [
+      { id: "contact", name: "Kontakt" },
       { id: "about", name: "O meni" },
       { id: "experience", name: "Iskustvo" },
       { id: "projects", name: "Projekti" },
       { id: "skills", name: "Vještine" },
-      { id: "contact", name: "Kontakt" },
     ],
   },
 ]) {
@@ -163,8 +163,8 @@ for (const language of [
       await page.keyboard.press("Enter");
       await page.keyboard.press("Tab");
       await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(/#about$/);
-      await expect(page.locator("#about")).toBeFocused();
+      await expect(page).toHaveURL(/#contact$/);
+      await expect(page.locator("#contact")).toBeFocused();
       await expect(navigation).toHaveCount(0);
 
       for (const { id, name } of language.sections) {

@@ -49,11 +49,11 @@ describe("Header", () => {
     renderWithProviders(<Header />);
 
     expect(navLinks()).toEqual([
+      ["Contact", "#contact"],
       ["About", "#about"],
       ["Experience", "#experience"],
       ["Projects", "#projects"],
       ["Skills", "#skills"],
-      ["Contact", "#contact"],
     ]);
   });
 
@@ -66,11 +66,11 @@ describe("Header", () => {
       screen.getByRole("navigation", { name: "Sekcije stranice" }),
     ).toBeInTheDocument();
     expect(navLinks().map(([text]) => text)).toEqual([
+      "Kontakt",
       "O meni",
       "Iskustvo",
       "Projekti",
       "Vještine",
-      "Kontakt",
     ]);
   });
 
@@ -137,9 +137,9 @@ describe("Header", () => {
     await user.tab();
     await user.keyboard(" ");
     await user.tab();
-    expect(screen.getByRole("link", { name: "About" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveFocus();
     await user.tab();
-    expect(screen.getByRole("link", { name: "Experience" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "About" })).toHaveFocus();
     await user.keyboard("{Escape}");
 
     expect(toggle).toHaveFocus();
@@ -198,12 +198,12 @@ describe("Header", () => {
 
     await user.click(screen.getByRole("button", { name: "Open navigation" }));
     await user.tab();
-    const about = screen.getByRole("link", { name: "About" });
-    expect(about).toHaveFocus();
+    const firstLink = screen.getByRole("link", { name: "Contact" });
+    expect(firstLink).toHaveFocus();
 
     resize(true);
     expect(screen.getByRole("navigation")).toBeVisible();
-    expect(about).toHaveFocus();
+    expect(firstLink).toHaveFocus();
     expect(
       screen.queryByRole("button", { name: /navigation/ }),
     ).not.toBeInTheDocument();
@@ -226,7 +226,7 @@ describe("Header", () => {
     ).toHaveFocus();
 
     resize(true);
-    expect(screen.getByRole("link", { name: "About" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveFocus();
   });
 
   test("localizes the mobile toggle and leaves both switchers available", async () => {
