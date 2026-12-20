@@ -71,7 +71,7 @@
   "projects": {
     "atlas": {
       "name": "Atlas Univerziteta",
-      "description": "Open-source portal o univerzitetima i studijskim programima u Bosni i Hercegovini, Srbiji, Hrvatskoj i Crnoj Gori. Omogućava pretragu, prijavu korisnika i slanje prijedloga za ispravke podataka koje administrator provjerava."
+      "description": "Open-source portal o univerzitetima i studijskim programima u Bosni i Hercegovini, Srbiji, Hrvatskoj, Crnoj Gori, Albaniji, Sjevernoj Makedoniji, Sloveniji i na Kosovu. Omogućava pretragu, prijavu korisnika i slanje prijedloga za ispravke podataka koje administrator provjerava."
     },
     "cvGuider": {
       "name": "CVGuider",

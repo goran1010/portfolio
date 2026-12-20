@@ -71,7 +71,7 @@
   "projects": {
     "atlas": {
       "name": "Atlas Univerziteta",
-      "description": "An open-source directory of universities and study programs in Bosnia and Herzegovina, Serbia, Croatia, and Montenegro. Includes search, user sign-in, and administrator review of suggested data corrections."
+      "description": "An open-source directory of universities and study programs in Bosnia and Herzegovina, Serbia, Croatia, Montenegro, Albania, North Macedonia, Slovenia, and Kosovo. Includes search, user sign-in, and administrator review of suggested data corrections."
     },
     "cvGuider": {
       "name": "CVGuider",
