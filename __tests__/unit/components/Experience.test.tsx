@@ -63,7 +63,7 @@ describe("Experience", () => {
       });
 
       expect(maintainer).toHaveTextContent(maintainerDate);
-      expect(maintainer).toHaveTextContent("ESLint");
+      expect(maintainer).toHaveTextContent("Discord");
       expect(metr).toHaveTextContent(metrDate);
       expect(metr).toHaveTextContent("200+");
       expect(contributor).toHaveTextContent("2025");

@@ -99,8 +99,8 @@ function Experience() {
           isCurrent
         >
           <ul className="list-disc space-y-2 pl-5">
+            <li>{t("experience.odin.maintainer.content")}</li>
             <li>{t("experience.odin.maintainer.review")}</li>
-            <li>{t("experience.odin.maintainer.tooling")}</li>
           </ul>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
             <ExternalLink href="https://github.com/TheOdinProject">

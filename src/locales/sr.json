@@ -50,8 +50,8 @@
       "maintainer": {
         "start": "05/2026",
         "label": "maintainer",
-        "review": "Pregledam pull requestove, razvrstavam prijavljene probleme i sarađujem sa zajednicom.",
-        "tooling": "Unapređujem lekcije i alate repozitorijuma, uključujući prilagođena ESLint pravila."
+        "content": "Pišem lekcije, unapređujem postojeći sadržaj i pomažem polaznicima u Discord zajednici.",
+        "review": "Pregledam pull requestove, razvrstavam prijavljene probleme i sarađujem s drugim doprinosiocima."
       },
       "contributor": {
         "start": "2025",

@@ -50,8 +50,8 @@
       "maintainer": {
         "start": "May 2026",
         "label": "maintainer",
-        "review": "I review pull requests, triage issues, and collaborate with contributors to keep the curriculum up to date.",
-        "tooling": "I improve lessons and repository tooling, including custom ESLint rules for curriculum conventions."
+        "content": "I write lessons, improve existing content, and help learners in the Discord community.",
+        "review": "I review pull requests, triage issues, and collaborate with contributors to keep the curriculum up to date."
       },
       "contributor": {
         "start": "2025",
