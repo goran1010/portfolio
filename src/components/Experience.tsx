@@ -118,7 +118,7 @@ function Experience() {
           date={
             <>
               <time dateTime="2025-11">{t("experience.metr.start")}</time> -{" "}
-              <time dateTime="2026-11">{t("experience.metr.end")}</time>
+              <time dateTime="2026-10">{t("experience.metr.end")}</time>
             </>
           }
         >
