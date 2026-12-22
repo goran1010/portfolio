@@ -77,10 +77,6 @@
       "name": "CVGuider",
       "description": "An open-source CV builder with optional AI guidance based on advice sources you choose. CVs are saved in the browser and can be exported to PDF and Markdown."
     },
-    "waypoint": {
-      "name": "Open Source Waypoint",
-      "description": "An open-source platform for exploring GitHub repositories, issues, and pull requests. In early development."
-    },
     "technologies": "Technologies",
     "language": "Language",
     "license": "License",

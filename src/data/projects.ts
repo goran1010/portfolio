@@ -1,7 +1,7 @@
 type ProjectLinkKind = "live" | "code";
 
 interface Project {
-  id: "atlas" | "cvGuider" | "waypoint";
+  id: "atlas" | "cvGuider";
   language: "TypeScript";
   license: string;
   technologies: readonly string[];
@@ -41,18 +41,6 @@ const PROJECTS = [
     links: [
       { kind: "live", href: "https://cv-guider.goranjovic.dev" },
       { kind: "code", href: "https://github.com/goran1010/cv-guider" },
-    ],
-  },
-  {
-    id: "waypoint",
-    language: "TypeScript",
-    license: "AGPL-3.0",
-    technologies: ["React", "TypeScript", "Express", "Zod", "Tailwind CSS"],
-    links: [
-      {
-        kind: "code",
-        href: "https://github.com/goran1010/open-source-waypoint",
-      },
     ],
   },
 ] as const satisfies readonly Project[];

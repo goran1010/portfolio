@@ -34,7 +34,7 @@ describe("Projects", () => {
         within(section)
           .getAllByRole("heading", { level: 3 })
           .map((project) => project.textContent),
-      ).toEqual(["Atlas Univerziteta", "CVGuider", "Open Source Waypoint"]);
+      ).toEqual(["Atlas Univerziteta", "CVGuider"]);
       expect(atlas).toHaveTextContent(description);
       expect(
         within(atlas).getByRole("list", { name: technologies }),
@@ -75,25 +75,6 @@ describe("Projects", () => {
       ).toHaveAttribute("href", `https://github.com/${repository}`);
     },
   );
-
-  test("links Open Source Waypoint only to its source repository", () => {
-    localStorage.setItem("language", "en");
-
-    renderWithProviders(<Projects />);
-
-    const waypoint = screen.getByRole("article", {
-      name: "Open Source Waypoint",
-    });
-    expect(within(waypoint).getAllByRole("link")).toHaveLength(1);
-    expect(
-      within(waypoint).getByRole("link", {
-        name: /^Code: goran1010\/open-source-waypoint /,
-      }),
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/goran1010/open-source-waypoint",
-    );
-  });
 
   test.each([
     {

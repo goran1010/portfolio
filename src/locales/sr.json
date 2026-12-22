@@ -77,10 +77,6 @@
       "name": "CVGuider",
       "description": "Open-source alat za izradu i uređivanje CV-ja uz opcionalnu AI pomoć i izbor savjeta koje AI prati. CV se čuva u pregledaču i može se izvesti u PDF i Markdown."
     },
-    "waypoint": {
-      "name": "Open Source Waypoint",
-      "description": "Open-source platforma za pregled GitHub repozitorijuma, prijavljenih problema i pull requestova. U ranoj fazi razvoja."
-    },
     "technologies": "Tehnologije",
     "language": "Programski jezik",
     "license": "Licenca",
